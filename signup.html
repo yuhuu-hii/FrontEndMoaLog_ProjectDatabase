@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --brand-purple-hover: #432f54;
+      --text-dark: #4a4a4a;
+      --text-muted: #767676;
+      --border-grey: #7a7a7a;
+      --link-blue: #1558c0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Main Split Layout */
+    .split-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* Left Brand Panel */
+    .brand-panel {
+      width: 47.5%;
+      background-color: var(--brand-purple);
+      color: #ffffff;
+      border-top-right-radius: 14px;
+      border-bottom-right-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem 3.5rem 3rem 4%;
+    }
+
+    .brand-content {
+      max-width: 390px;
+    }
+
+    .logo-wrapper {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .logo-icon {
+      width: 68px;
+      height: 68px;
+      margin-bottom: 0.35rem;
+    }
+
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .brand-headline {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      font-size: 1.65rem;
+      line-height: 1.3;
+      margin-bottom: 0.25rem;
+    }
+
+    .brand-subheadline {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin-bottom: 0.35rem;
+    }
+
+    .brand-description {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 400;
+      font-size: 1.22rem;
+      line-height: 1.38;
+      color: rgba(255, 255, 255, 0.96);
+    }
+
+    /* Right Auth Panel */
+    .auth-panel {
+      width: 52.5%;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .auth-header {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2.75rem;
+      padding-left: 1.5rem;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: 'Archivo Black', 'Montserrat', sans-serif;
+      text-transform: uppercase;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s ease;
+    }
+
+    .tab-btn.active {
+      font-size: 1.35rem;
+      color: #635b5b;
+    }
+
+    .tab-btn.inactive {
+      font-size: 1.15rem;
+      color: #a492a3;
+    }
+
+    .tab-btn.inactive:hover {
+      opacity: 0.8;
+    }
+
+    /* Form Box */
+    .auth-form {
+      width: 100%;
+      max-width: 365px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 1.55rem;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--border-grey);
+      border-radius: 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      color: #333333;
+      background-color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-field::placeholder {
+      color: #777777;
+      letter-spacing: 0.11em;
+    }
+
+    .input-field:focus {
+      border-color: var(--brand-purple);
+    }
+
+    /* Terms & Conditions Checkbox */
+    .form-terms {
+      display: flex;
+      align-items: center;
+      margin-top: -0.25rem;
+      margin-bottom: 1.45rem;
+      font-size: 0.85rem;
+    }
+
+    .terms-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: #555555;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .terms-label input[type='checkbox'] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1px solid #666666;
+      border-radius: 0;
+      background-color: #ffffff;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      flex-shrink: 0;
+    }
+
+    .terms-label input[type='checkbox']::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      transform: scale(0);
+      transition: transform 0.12s ease-in-out;
+      background-color: var(--brand-purple);
+    }
+
+    .terms-label input[type='checkbox']:checked::before {
+      transform: scale(1);
+    }
+
+    .terms-link {
+      color: var(--link-blue);
+      text-decoration: none;
+      font-weight: 400;
+    }
+
+    .terms-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Primary Submit Button */
+    .btn-submit {
+      width: 100%;
+      height: 44px;
+      background-color: var(--brand-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--brand-purple-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    /* Responsive Breakpoint */
+    @media (max-width: 860px) {
+      .split-container {
+        flex-direction: column;
+      }
+
+      .brand-panel {
+        width: 100%;
+        border-radius: 0 0 16px 16px;
+        padding: 2.5rem 1.75rem;
+      }
+
+      .auth-panel {
+        width: 100%;
+        padding: 2.5rem 1.5rem 3.5rem;
+      }
+
+      .auth-header {
+        padding-left: 0;
+        max-width: 365px;
+        margin-bottom: 2.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="split-container">
+    <!-- Left Branding Section -->
+    <section class="brand-panel">
+      <div class="brand-content">
+        <div class="logo-wrapper">
+          <!-- Custom Star-Figure Logo SVG -->
+          <svg
+            class="logo-icon"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Sparkles -->
+            <path
+              d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z"
+              fill="#FFFFFF"
+            />
+            <!-- Star & Reaching Figure -->
+            <path
+              d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+              fill="#FFFFFF"
+            />
+            <!-- Cutout Silhouette Inside Star -->
+            <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+            <path
+              d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+              fill="#533B68"
+            />
+          </svg>
+          <span class="logo-text">MOALOG</span>
+        </div>
+
+        <h1 class="brand-headline">MoaLog.</h1>
+        <p class="brand-subheadline">(platform)</p>
+        <p class="brand-description">
+          Where teams gather progress, track dependencies, and turn finished
+          work into verified proof
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Sign Up Form Section -->
+    <section class="auth-panel">
+      <div class="auth-header">
+        <button type="button" class="tab-btn inactive">LOGIN</button>
+        <button type="button" class="tab-btn active">SIGN IN</button>
+      </div>
+
+      <form class="auth-form" action="#" method="post">
+        <!-- Full Name -->
+        <div class="input-group">
+          <input
+            type="text"
+            class="input-field"
+            placeholder="Full Name"
+            aria-label="Full Name"
+            required
+          />
+        </div>
+
+        <!-- Email Address -->
+        <div class="input-group">
+          <input
+            type="email"
+            class="input-field"
+            placeholder="Email Address"
+            aria-label="Email Address"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <input
+            type="password"
+            class="input-field"
+            placeholder="Password"
+            aria-label="Password"
+            required
+          />
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="input-group">
+          <input
+            type="password"
+            class="input-field"
+            placeholder="Confirm Password"
+            aria-label="Confirm Password"
+            required
+          />
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-terms">
+          <label class="terms-label">
+            <input type="checkbox" name="terms" required />
+            <span>
+              I agree with <a href="#" class="terms-link">Terms & Conditions</a>
+            </span>
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Sign Up</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

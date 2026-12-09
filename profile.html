@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — FreshGrad Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --brand-purple-dark: #3f2b50;
+      --mauve-accent: #9f8c9e;
+      --mauve-hover: #8a7689;
+      --slate-surface: #c5ccd2;
+      --cream-card: #fbfbe8;
+      --text-dark: #2c2c2c;
+      --text-muted: #6e6e6e;
+      --link-blue: #2264b8;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 3.5rem;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav-wrapper {
+      padding-left: 14px;
+      background-color: var(--slate-surface);
+    }
+
+    .navbar {
+      background-color: var(--brand-purple);
+      border-top-left-radius: 38px;
+      border-bottom-left-radius: 38px;
+      height: 68px;
+      padding: 0 1.75rem 0 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .nav-logo svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nav-logo span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-top: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cfc3d6;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-avatar svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Profile Header Banner & Overlapping Card */
+    .profile-banner {
+      width: 100%;
+      height: 142px;
+      background-color: var(--slate-surface);
+    }
+
+    .profile-card-section {
+      display: flex;
+      justify-content: center;
+      padding: 0 1.25rem;
+      margin-top: -54px;
+      margin-bottom: 1.65rem;
+    }
+
+    .profile-card {
+      position: relative;
+      width: 100%;
+      max-width: 396px;
+      background-color: #ffffff;
+      border: 1px solid var(--brand-purple);
+      border-radius: 18px;
+      padding: 3.1rem 1.75rem 1.35rem;
+      text-align: center;
+    }
+
+    .profile-avatar-circle {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .profile-avatar-circle svg {
+      width: 72px;
+      height: 72px;
+      margin-top: 8px;
+    }
+
+    .profile-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-role {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #6b6b6b;
+      margin-bottom: 0.85rem;
+    }
+
+    .profile-divider {
+      border: none;
+      border-top: 1px solid #8a788a;
+      margin: 0 auto 0.85rem;
+      width: 96%;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      text-align: left;
+      padding-left: 0.35rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      color: #7d6885;
+    }
+
+    .contact-list svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--brand-purple);
+    }
+
+    /* Main Content Container */
+    .main-container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section-heading {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--mauve-accent);
+      margin-bottom: 0.55rem;
+    }
+
+    /* About Me Pill Box */
+    .about-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-box {
+      width: 100%;
+      min-height: 66px;
+      border: 1px solid var(--brand-purple);
+      border-radius: 26px;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.5rem;
+      font-size: 0.72rem;
+      color: #333333;
+      text-align: center;
+    }
+
+    /* Skills & Technology Grid */
+    .skills-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.9rem;
+    }
+
+    .skill-card {
+      background-color: var(--cream-card);
+      border: 1px solid var(--brand-purple);
+      border-radius: 20px;
+      height: 112px;
+      padding: 0.8rem 0.4rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(83, 59, 104, 0.1);
+    }
+
+    .skill-icon {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .skill-name {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #2c2c2c;
+      line-height: 1.15;
+    }
+
+    /* Bottom Two-Column Layout: Resume View + Verified Projects */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 225px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    /* Resume Column */
+    .resume-preview-box {
+      width: 100%;
+      height: 295px;
+      background-color: var(--slate-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #222222;
+      margin-bottom: 1.85rem;
+    }
+
+    .btn-verified-portfolio {
+      display: block;
+      width: 100%;
+      background-color: var(--mauve-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      padding: 0.58rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-verified-portfolio:hover {
+      background-color: var(--mauve-hover);
+    }
+
+    /* Verified Projects Column */
+    .projects-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.55rem;
+    }
+
+    .projects-header .section-heading {
+      margin-bottom: 0;
+    }
+
+    .view-more-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--link-blue);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .view-more-link:hover {
+      text-decoration: underline;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem 1.35rem;
+    }
+
+    .project-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--slate-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card-top {
+      padding: 0.65rem 0.95rem 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .project-folder-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: #000000;
+    }
+
+    .project-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+      line-height: 1.2;
+    }
+
+    .project-coordinator {
+      font-size: 0.68rem;
+      color: #777777;
+      margin-top: 1px;
+    }
+
+    .project-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      font-size: 0.66rem;
+      color: #2b2b2b;
+    }
+
+    .project-table td {
+      border-top: 1px solid #666666;
+      border-bottom: 1px solid #666666;
+      padding: 0.28rem 0.5rem;
+      vertical-align: middle;
+    }
+
+    .project-table td:first-child {
+      width: 38%;
+      text-align: center;
+      border-right: 1px solid #666666;
+      line-height: 1.25;
+    }
+
+    .project-table td:last-child {
+      width: 62%;
+      text-align: center;
+    }
+
+    .project-table tr.deliverables-row td:last-child {
+      text-align: left;
+      padding: 0.42rem 0.75rem;
+    }
+
+    .deliverable-list {
+      list-style-type: disc;
+      padding-left: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .project-card-bottom {
+      height: 22px;
+      background-color: var(--slate-surface);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 880px) {
+      .skills-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .bottom-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .resume-column {
+        max-width: 280px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0 1rem 0 1.25rem;
+      }
+
+      .nav-right {
+        gap: 1.15rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Profile</a></li>
+          <li><a href="#">Discover</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Grey Banner -->
+  <div class="profile-banner"></div>
+
+  <!-- Overlapping User Profile Card -->
+  <section class="profile-card-section" aria-label="User Summary">
+    <div class="profile-card">
+      <div class="profile-avatar-circle">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="40" cy="27" r="13" fill="#ffffff" />
+          <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <h1 class="profile-name">FreshGrad Name</h1>
+      <p class="profile-role">Fresh Graduate</p>
+      <hr class="profile-divider" />
+
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M2 6l10 7 10-7" />
+          </svg>
+          <span>orkedmohd.dev@gmail.com</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"
+            />
+          </svg>
+          <span>(+60)12-345-6789</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          <span>https://linkedin.com/orked</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <!-- About Me -->
+    <section class="about-section">
+      <h2 class="section-heading">About Me</h2>
+      <div class="about-box">[freshgrad's descriptions.]</div>
+    </section>
+
+    <!-- Skills & Technology -->
+    <section class="skills-section">
+      <h2 class="section-heading">Skills & Technology</h2>
+      <div class="skills-grid">
+        <!-- JavaScript -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5a5a5a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 20 8 32 20 44" />
+              <polyline points="44 20 56 32 44 44" />
+              <line x1="36" y1="16" x2="28" y2="48" />
+            </svg>
+          </div>
+          <span class="skill-name">JavaScript</span>
+        </div>
+
+        <!-- React.js -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none" stroke="#5c4770" stroke-width="3">
+              <circle cx="32" cy="32" r="5" fill="#5c4770" />
+              <ellipse cx="32" cy="32" rx="25" ry="9.5" />
+              <ellipse cx="32" cy="32" rx="25" ry="9.5" transform="rotate(60 32 32)" />
+              <ellipse cx="32" cy="32" rx="25" ry="9.5" transform="rotate(120 32 32)" />
+            </svg>
+          </div>
+          <span class="skill-name">React.js</span>
+        </div>
+
+        <!-- MongoDB -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M32 6C22 18 19 31 24 44c2.5 5 6.5 8 8 10V6z" fill="#9a7eb0" />
+              <path d="M32 6c10 12 13 25 8 38-2.5 5-6.5 8-8 10V6z" fill="#77588f" />
+              <rect x="30.8" y="51" width="2.4" height="7" fill="#8b7a96" />
+            </svg>
+          </div>
+          <span class="skill-name">MongoDB</span>
+        </div>
+
+        <!-- Node.js -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <polygon
+                points="32,6 54,19 54,45 32,58 10,45 10,19"
+                stroke="#4b355c"
+                stroke-width="3.5"
+                fill="none"
+              />
+              <text
+                x="32"
+                y="38"
+                text-anchor="middle"
+                fill="#4b355c"
+                font-family="Inter, sans-serif"
+                font-weight="800"
+                font-size="19"
+              >
+                JS
+              </text>
+            </svg>
+          </div>
+          <span class="skill-name">Node.js</span>
+        </div>
+
+        <!-- Figma -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M22 10h10v14H22a7 7 0 0 1 0-14z" fill="#a89aa8" />
+              <path d="M32 10h10a7 7 0 0 1 0 14H32V10z" fill="#b8aeb8" />
+              <path d="M22 24h10v14H22a7 7 0 0 1 0-14z" fill="#97849c" />
+              <circle cx="39" cy="31" r="7" fill="#827087" />
+              <path d="M22 38h10v7a7 7 0 1 1-10-7z" fill="#bca3c4" />
+            </svg>
+          </div>
+          <span class="skill-name">Figma</span>
+        </div>
+
+        <!-- Draw.io -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="8" width="48" height="48" rx="9" fill="#533b68" />
+              <rect x="26" y="16" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <rect x="15" y="38" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <rect x="37" y="38" width="12" height="10" rx="1.5" fill="#ffffff" />
+              <path d="M32 26v6M21 32h22M21 32v6M43 32v6" stroke="#ffffff" stroke-width="2.5" />
+            </svg>
+          </div>
+          <span class="skill-name">Draw.io</span>
+        </div>
+
+        <!-- Git & GitHub -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="24" fill="#000000" />
+              <path
+                fill="#ffffff"
+                d="M32 14c-9.94 0-18 8.06-18 18 0 7.96 5.16 14.71 12.31 17.09.9.16 1.23-.39 1.23-.87 0-.43-.02-1.85-.02-3.36-5.01 1.09-6.06-2.12-6.06-2.12-.82-2.08-2-2.63-2-2.63-1.63-1.12.12-1.1.12-1.1 1.81.13 2.76 1.86 2.76 1.86 1.6 2.75 4.21 1.95 5.24 1.49.16-1.16.63-1.95 1.14-2.4-4-.45-8.2-2-8.2-8.9 0-1.97.7-3.57 1.85-4.83-.19-.45-.8-2.28.17-4.76 0 0 1.51-.48 4.95 1.85a17.2 17.2 0 0 1 9 0c3.44-2.33 4.95-1.85 4.95-1.85.97 2.48.36 4.31.18 4.76 1.15 1.26 1.85 2.86 1.85 4.83 0 6.92-4.21 8.44-8.22 8.88.65.56 1.22 1.65 1.22 3.33 0 2.41-.02 4.35-.02 4.94 0 .48.32 1.04 1.24.86A18.01 18.01 0 0 0 50 32c0-9.94-8.06-18-18-18z"
+              />
+            </svg>
+          </div>
+          <span class="skill-name">Git &<br />GitHub</span>
+        </div>
+
+        <!-- More -->
+        <div class="skill-card">
+          <div class="skill-icon">
+            <svg viewBox="0 0 64 64" fill="#2c2c2c">
+              <circle cx="20" cy="36" r="2.6" />
+              <circle cx="32" cy="36" r="2.6" />
+              <circle cx="44" cy="36" r="2.6" />
+            </svg>
+          </div>
+          <span class="skill-name">More</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Resume View & Verified Projects -->
+    <div class="bottom-grid">
+      <!-- Left: Resume View -->
+      <section class="resume-column">
+        <h2 class="section-heading">Resume View</h2>
+        <div class="resume-preview-box">resume.pdf</div>
+        <button type="button" class="btn-verified-portfolio">
+          Get Verified Portfolio
+        </button>
+      </section>
+
+      <!-- Right: Verified Projects -->
+      <section class="projects-column">
+        <div class="projects-header">
+          <h2 class="section-heading">Verified Projects</h2>
+          <a href="#" class="view-more-link">View More</a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1 -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+              </svg>
+              <div>
+                <h3 class="project-title">Project: High Council</h3>
+                <p class="project-coordinator">Coordinator Name</p>
+              </div>
+            </div>
+            <table class="project-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved<br />Deliverable</td>
+                  <td>
+                    <ul class="deliverable-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="project-card-bottom"></div>
+          </article>
+
+          <!-- Project Card 2 -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+              </svg>
+              <div>
+                <h3 class="project-title">Project: High Council</h3>
+                <p class="project-coordinator">Coordinator Name</p>
+              </div>
+            </div>
+            <table class="project-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved<br />Deliverable</td>
+                  <td>
+                    <ul class="deliverable-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="project-card-bottom"></div>
+          </article>
+
+          <!-- Project Card 3 -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+              </svg>
+              <div>
+                <h3 class="project-title">Project: High Council</h3>
+                <p class="project-coordinator">Coordinator Name</p>
+              </div>
+            </div>
+            <table class="project-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved<br />Deliverable</td>
+                  <td>
+                    <ul class="deliverable-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="project-card-bottom"></div>
+          </article>
+
+          <!-- Project Card 4 -->
+          <article class="project-card">
+            <div class="project-card-top">
+              <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+              </svg>
+              <div>
+                <h3 class="project-title">Project: High Council</h3>
+                <p class="project-coordinator">Coordinator Name</p>
+              </div>
+            </div>
+            <table class="project-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved<br />Deliverable</td>
+                  <td>
+                    <ul class="deliverable-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="project-card-bottom"></div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

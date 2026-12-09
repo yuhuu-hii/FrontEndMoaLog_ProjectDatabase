@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Verified Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --mauve-accent: #9f8c9e;
+      --mauve-hover: #8a7689;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --border-line: #555555;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav-wrapper {
+      padding-left: 14px;
+      background-color: #ffffff;
+    }
+
+    .navbar {
+      background-color: var(--brand-purple);
+      border-top-left-radius: 38px;
+      border-bottom-left-radius: 38px;
+      height: 68px;
+      padding: 0 1.75rem 0 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .nav-logo svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nav-logo span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-top: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cfc3d6;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-avatar svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 2.25rem auto 0;
+      padding: 0 2rem;
+    }
+
+    .page-heading {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--mauve-accent);
+      margin-bottom: 1.55rem;
+    }
+
+    /* Two-Page Portfolio Spread */
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .portfolio-sheet {
+      background-color: #ffffff;
+      border: 1px solid #4a4a4a;
+      box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.16);
+      padding: 1.75rem 1.85rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 565px;
+    }
+
+    /* Page 1 Header & Profile Info */
+    .sheet-title {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      letter-spacing: 0.03em;
+      color: #1a1a1a;
+      margin-bottom: 1.15rem;
+    }
+
+    .sheet-profile-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .sheet-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .sheet-avatar svg {
+      width: 44px;
+      height: 44px;
+      margin-top: 5px;
+    }
+
+    .sheet-profile-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sheet-user-name {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1f1f1f;
+      line-height: 1.2;
+    }
+
+    .sheet-user-role {
+      font-size: 0.52rem;
+      color: var(--text-muted);
+      margin-bottom: 0.28rem;
+    }
+
+    .sheet-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.42rem;
+    }
+
+    .sheet-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      font-size: 0.44rem;
+      color: #6f5a78;
+      white-space: nowrap;
+    }
+
+    .sheet-contact-item svg {
+      width: 9px;
+      height: 9px;
+      color: var(--brand-purple);
+      flex-shrink: 0;
+    }
+
+    .sheet-bio-pill {
+      width: 100%;
+      border: 1px solid var(--brand-purple);
+      border-radius: 9999px;
+      padding: 0.52rem 0.85rem;
+      text-align: center;
+      font-size: 0.48rem;
+      color: #333333;
+    }
+
+    .works-section-title {
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1f1f1f;
+      margin-bottom: 0.55rem;
+    }
+
+    /* Individual Project Table Blocks */
+    .work-item {
+      margin-bottom: 0.9rem;
+    }
+
+    .work-item:last-child {
+      margin-bottom: 0.4rem;
+    }
+
+    .work-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.53rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .work-project-name {
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+
+    .work-coordinator-name {
+      font-weight: 400;
+      color: #4a4a4a;
+    }
+
+    .work-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.48rem;
+      color: #222222;
+    }
+
+    .work-table td {
+      border: 1px solid var(--border-line);
+      padding: 0.22rem 0.45rem;
+      vertical-align: middle;
+    }
+
+    .work-table td:first-child {
+      width: 41%;
+      text-align: center;
+    }
+
+    .work-table td:last-child {
+      width: 59%;
+      text-align: center;
+    }
+
+    .work-table tr.deliverables-row td:last-child {
+      text-align: left;
+      padding: 0.3rem 0.65rem;
+    }
+
+    .work-deliverables-list {
+      list-style-type: disc;
+      padding-left: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .sheet-page-number {
+      text-align: right;
+      font-size: 0.48rem;
+      color: #444444;
+      padding-top: 0.35rem;
+    }
+
+    /* Bottom Print Button */
+    .print-action-bar {
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-print {
+      width: 215px;
+      height: 34px;
+      background-color: var(--mauve-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-print:hover {
+      background-color: var(--mauve-hover);
+    }
+
+    .btn-print:active {
+      transform: scale(0.99);
+    }
+
+    /* Responsive Layout */
+    @media (max-width: 840px) {
+      .pages-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0 1rem 0 1.25rem;
+      }
+
+      .nav-right {
+        gap: 1.15rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      .main-container {
+        padding: 0 1.25rem;
+        margin-top: 1.75rem;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      .top-nav-wrapper,
+      .page-heading,
+      .print-action-bar {
+        display: none;
+      }
+
+      body {
+        padding: 0;
+      }
+
+      .main-container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .pages-grid {
+        display: block;
+      }
+
+      .portfolio-sheet {
+        box-shadow: none;
+        border: none;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#" class="active">Profile</a></li>
+          <li><a href="#">Discover</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <h1 class="page-heading">Verified Portfolio</h1>
+
+    <section class="pages-grid" aria-label="Portfolio Document Preview">
+      <!-- Page 1 -->
+      <article class="portfolio-sheet">
+        <div>
+          <h2 class="sheet-title">VERIFIED PORTFOLIO</h2>
+
+          <!-- Candidate Summary Header -->
+          <div class="sheet-profile-header">
+            <div class="sheet-avatar">
+              <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+              </svg>
+            </div>
+
+            <div class="sheet-profile-details">
+              <div class="sheet-user-name">FRESHGRAD'S NAME</div>
+              <div class="sheet-user-role">Fresh Graduate</div>
+
+              <div class="sheet-contact-row">
+                <span class="sheet-contact-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M2 6l10 7 10-7" />
+                  </svg>
+                  <span>orkedmohd.dev@gmail.com</span>
+                </span>
+                <span class="sheet-contact-item">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"
+                    />
+                  </svg>
+                  <span>(+60)12-345-6789</span>
+                </span>
+                <span class="sheet-contact-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  <span>https://linkedin.com/orked</span>
+                </span>
+              </div>
+
+              <div class="sheet-bio-pill">[coordinator's descriptions.]</div>
+            </div>
+          </div>
+
+          <h3 class="works-section-title">MY WORKS</h3>
+
+          <!-- Project 1 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet-page-number">1</div>
+      </article>
+
+      <!-- Page 2 -->
+      <article class="portfolio-sheet">
+        <div>
+          <!-- Project 4 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 5 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 6 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Project 7 -->
+          <div class="work-item">
+            <div class="work-item-header">
+              <span class="work-project-name">Project: High Council</span>
+              <span class="work-coordinator-name">Coordinator Name</span>
+            </div>
+            <table class="work-table">
+              <tbody>
+                <tr>
+                  <td>Role</td>
+                  <td>Kapla</td>
+                </tr>
+                <tr>
+                  <td>Completed Tasks</td>
+                  <td>10</td>
+                </tr>
+                <tr class="deliverables-row">
+                  <td>Approved Deliverable</td>
+                  <td>
+                    <ul class="work-deliverables-list">
+                      <li>Prototype</li>
+                      <li>Source Code</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sheet-page-number">2</div>
+      </article>
+    </section>
+
+    <!-- Print Button -->
+    <div class="print-action-bar">
+      <button type="button" class="btn-print" onclick="window.print()">Print</button>
+    </div>
+  </main>
+</body>
+</html>

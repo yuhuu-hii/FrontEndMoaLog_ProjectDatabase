@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Verified Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --mauve-accent: #9f8c9e;
+      --slate-surface: #c5ccd2;
+      --text-dark: #2c2c2c;
+      --text-muted: #777777;
+      --border-line: #666666;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 3.5rem;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav-wrapper {
+      padding-left: 14px;
+      background-color: #ffffff;
+    }
+
+    .navbar {
+      background-color: var(--brand-purple);
+      border-top-left-radius: 38px;
+      border-bottom-left-radius: 38px;
+      height: 68px;
+      padding: 0 1.75rem 0 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .nav-logo svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nav-logo span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-top: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cfc3d6;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    .nav-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-avatar svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Main Content Area */
+    .main-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 2.35rem auto 0;
+      padding: 0 2rem;
+    }
+
+    .page-heading {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--mauve-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    /* 3x3 Verified Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem 1.5rem;
+    }
+
+    .project-card {
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--slate-surface);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(83, 59, 104, 0.12);
+    }
+
+    .project-card-top {
+      padding: 0.7rem 1rem 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .project-folder-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: #000000;
+    }
+
+    .project-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+      line-height: 1.2;
+    }
+
+    .project-coordinator {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      font-size: 0.68rem;
+      color: #2b2b2b;
+    }
+
+    .project-table td {
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
+      padding: 0.32rem 0.55rem;
+      vertical-align: middle;
+    }
+
+    .project-table td:first-child {
+      width: 39%;
+      text-align: center;
+      border-right: 1px solid var(--border-line);
+      line-height: 1.25;
+    }
+
+    .project-table td:last-child {
+      width: 61%;
+      text-align: center;
+    }
+
+    .project-table tr.deliverables-row td:last-child {
+      text-align: left;
+      padding: 0.45rem 0.85rem;
+    }
+
+    .deliverable-list {
+      list-style-type: disc;
+      padding-left: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .project-card-bottom {
+      height: 24px;
+      background-color: var(--slate-surface);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0 1rem 0 1.25rem;
+      }
+
+      .nav-right {
+        gap: 1.15rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      .main-container {
+        padding: 0 1.25rem;
+        margin-top: 1.75rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#">Profile</a></li>
+          <li><a href="#">Discover</a></li>
+          <li><a href="#" class="active">Projects</a></li>
+          <li><a href="#">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <h1 class="page-heading">Verified Projects</h1>
+
+    <section class="projects-grid" aria-label="Verified Projects List">
+      <!-- Card 1 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 6 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 7 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 8 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+
+      <!-- Card 9 -->
+      <article class="project-card">
+        <div class="project-card-top">
+          <svg class="project-folder-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z" />
+          </svg>
+          <div>
+            <h2 class="project-title">Project: High Council</h2>
+            <p class="project-coordinator">Coordinator Name</p>
+          </div>
+        </div>
+        <table class="project-table">
+          <tbody>
+            <tr>
+              <td>Role</td>
+              <td>Kapla</td>
+            </tr>
+            <tr>
+              <td>Completed Tasks</td>
+              <td>10</td>
+            </tr>
+            <tr class="deliverables-row">
+              <td>Approved<br />Deliverable</td>
+              <td>
+                <ul class="deliverable-list">
+                  <li>Prototype</li>
+                  <li>Source Code</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="project-card-bottom"></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

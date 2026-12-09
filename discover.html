@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Discover Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --mauve-accent: #9f8c9e;
+      --mauve-hover: #8a7689;
+      --slate-surface: #c7ced4;
+      --cream-pill: #fbfbe8;
+      --cream-hover: #f2f2d5;
+      --text-dark: #222222;
+      --text-muted: #5a5a5a;
+      --link-blue: #1e62b5;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    /* Top Navigation Bar */
+    .top-nav-wrapper {
+      padding-left: 14px;
+      background-color: #ffffff;
+    }
+
+    .navbar {
+      background-color: var(--brand-purple);
+      border-top-left-radius: 38px;
+      border-bottom-left-radius: 38px;
+      height: 68px;
+      padding: 0 1.75rem 0 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .nav-logo svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .nav-logo span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.48rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-top: 1px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 3.25rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #cfc3d6;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: #f7f6f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .nav-avatar svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    /* Main Workspace Layout */
+    .discover-container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 2rem auto 0;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 205px 1fr;
+      gap: 2.35rem;
+      align-items: start;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* Promo Banner Card */
+    .promo-card {
+      position: relative;
+      background-color: var(--slate-surface);
+      border-radius: 14px;
+      padding: 1.15rem 1rem 1rem;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 208px;
+    }
+
+    .promo-bg-swirl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .promo-text {
+      position: relative;
+      z-index: 1;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--mauve-accent);
+      margin-bottom: 1rem;
+    }
+
+    .btn-learn-more {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 164px;
+      height: 32px;
+      background-color: var(--mauve-accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-learn-more:hover {
+      background-color: var(--mauve-hover);
+    }
+
+    /* Filters Card */
+    .filters-card {
+      background-color: var(--slate-surface);
+      border-radius: 14px;
+      padding: 1.1rem 1rem 1rem;
+    }
+
+    .filters-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .filters-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .clear-all-btn {
+      background: none;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--link-blue);
+      cursor: pointer;
+    }
+
+    .clear-all-btn:hover {
+      text-decoration: underline;
+    }
+
+    .filter-group {
+      margin-bottom: 1rem;
+    }
+
+    .filter-group-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+      margin-bottom: 0.45rem;
+    }
+
+    .filter-options {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .filter-option label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.68rem;
+      color: #7b6f7b;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-option input[type='checkbox'] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--mauve-accent);
+      border: 1.5px solid var(--mauve-accent);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .filter-option input[type='checkbox']:checked {
+      background-color: var(--brand-purple);
+      border-color: var(--brand-purple);
+      transform: scale(1.15);
+    }
+
+    .filter-option input[type='checkbox']:checked + span {
+      color: var(--brand-purple);
+      font-weight: 600;
+    }
+
+    .btn-apply-filters {
+      display: block;
+      width: 136px;
+      height: 24px;
+      margin: 1.35rem auto 0;
+      background-color: var(--cream-pill);
+      color: #333333;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-apply-filters:hover {
+      background-color: var(--cream-hover);
+    }
+
+    /* Right Content Area */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Available Projects Header & Search Bar */
+    .discover-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .heading-with-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--mauve-accent);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 42px;
+      height: 26px;
+      padding: 0 0.65rem;
+      background-color: var(--cream-pill);
+      border: 1px solid #555555;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #222222;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      max-width: 345px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 28px;
+      padding: 0 0.9rem;
+      border: none;
+      border-radius: 9999px;
+      background-color: var(--slate-surface);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: #222222;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: #666666;
+      letter-spacing: 0.12em;
+    }
+
+    .search-btn {
+      background: none;
+      border: none;
+      color: #222222;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      transition: opacity 0.15s ease;
+    }
+
+    .search-btn:hover {
+      opacity: 0.7;
+    }
+
+    .search-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* 3x2 Project Cards Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.45rem 1.85rem;
+    }
+
+    .project-card {
+      background-color: var(--mauve-accent);
+      border: 2px solid var(--mauve-accent);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(83, 59, 104, 0.14);
+    }
+
+    .card-body {
+      background-color: var(--slate-surface);
+      border-radius: 14px;
+      padding: 0.65rem 0.75rem 0.85rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .date-pill {
+      background-color: var(--cream-pill);
+      color: #333333;
+      border-radius: 9999px;
+      padding: 0.22rem 0.85rem;
+      font-size: 0.56rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--mauve-accent);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .coordinator-label {
+      font-size: 0.54rem;
+      color: #333333;
+      margin-bottom: 0.1rem;
+    }
+
+    .project-card-title {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #1f1f1f;
+      line-height: 1.2;
+    }
+
+    .card-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-avatar svg {
+      width: 26px;
+      height: 26px;
+      margin-top: 3px;
+    }
+
+    .card-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.32rem 0.28rem;
+    }
+
+    .skill-tag {
+      border: 1px solid #6a6a6a;
+      border-radius: 9999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.54rem;
+      color: #2b2b2b;
+    }
+
+    /* Card Bottom Action Bar */
+    .card-footer {
+      padding: 0.55rem 0.7rem;
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-card-action {
+      height: 22px;
+      background-color: var(--cream-pill);
+      color: #222222;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-card-action:hover {
+      background-color: var(--cream-hover);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .discover-container {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        padding: 0 1rem 0 1.25rem;
+      }
+
+      .nav-right {
+        gap: 1.15rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .nav-links a {
+        font-size: 0.78rem;
+      }
+
+      .discover-container {
+        padding: 0 1.25rem;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .discover-topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-wrapper {
+        max-width: 100%;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#">Profile</a></li>
+          <li><a href="#" class="active">Discover</a></li>
+          <li><a href="#">Projects</a></li>
+          <li><a href="#">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Discover Main Container -->
+  <main class="discover-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Health Tip / Promo Card -->
+      <div class="promo-card">
+        <svg class="promo-bg-swirl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#7fbbe6" stroke-width="0.9">
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(-18 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(14 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(46 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(78 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(110 110 110)" />
+          </g>
+        </svg>
+        <p class="promo-text">
+          Berak lah bila perlu, jangan ditahan, takutnya sembelit
+        </p>
+        <button type="button" class="btn-learn-more">Learn More</button>
+      </div>
+
+      <!-- Filters Panel -->
+      <div class="filters-card" id="filters-panel">
+        <div class="filters-header">
+          <span class="filters-title">FILTERS</span>
+          <button type="button" class="clear-all-btn" id="clear-filters">Clear all</button>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group-title">Project Status</h2>
+          <ul class="filter-options">
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="open" />
+                <span>Open</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="in-progress" />
+                <span>In Progress</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="filled" />
+                <span>Filled</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group-title">Skills required</h2>
+          <ul class="filter-options">
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="ux-ui" />
+                <span>UX/UI Design</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="frontend" />
+                <span>Frontend Dev</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="backend" />
+                <span>Backend Dev</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="pm" />
+                <span>Project Management</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="marketing" />
+                <span>Marketing</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="data" />
+                <span>Data Analysis</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-apply-filters">APPLY FILTERS</button>
+      </div>
+    </aside>
+
+    <!-- Right Projects Feed -->
+    <section class="content-area">
+      <div class="discover-topbar">
+        <div class="heading-with-badge">
+          <h1 class="section-heading">Available Projects</h1>
+          <span class="count-badge">23</span>
+        </div>
+
+        <form class="search-wrapper" onsubmit="event.preventDefault();">
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search"
+            aria-label="Search projects"
+          />
+          <button type="submit" class="search-btn" aria-label="Submit search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <!-- 3x2 Project Cards Grid -->
+      <div class="projects-grid">
+        <!-- Card 1 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="project-card">
+          <div class="card-body">
+            <div class="card-top-meta">
+              <span class="date-pill">DD/MM/YY</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+            <div class="card-title-row">
+              <div>
+                <p class="coordinator-label">Coordinator Name</p>
+                <h2 class="project-card-title">Project Title</h2>
+              </div>
+              <div class="card-avatar">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="40" cy="27" r="13" fill="#ffffff" />
+                  <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+                </svg>
+              </div>
+            </div>
+            <div class="card-skills">
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+              <span class="skill-tag">Skill</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn-card-action">Apply</button>
+            <button type="button" class="btn-card-action">Details</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      document
+        .querySelectorAll('#filters-panel input[type="checkbox"]')
+        .forEach((checkbox) => {
+          checkbox.checked = false;
+        });
+    });
+  </script>
+</body>
+</html>

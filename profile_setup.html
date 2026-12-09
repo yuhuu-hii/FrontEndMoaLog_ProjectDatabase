@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Set Up Your Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --brand-purple: #533b68;
+      --brand-purple-hover: #432f54;
+      --text-dark: #333333;
+      --label-grey: #5a5a5a;
+      --placeholder-grey: #777777;
+      --border-grey: #7a7a7a;
+      --sky-top: #bce6ff;
+      --sky-bottom: #e8f7ff;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    /* Top Left Flush Pill Header */
+    .page-header {
+      padding-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-banner {
+      display: inline-block;
+      background-color: var(--brand-purple);
+      color: #ffffff;
+      padding: 1.05rem 3rem 1.05rem 4.5rem;
+      border-top-right-radius: 32px;
+      border-bottom-right-radius: 32px;
+    }
+
+    .header-banner h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    /* Main Two-Column Form Layout */
+    .profile-container {
+      max-width: 1040px;
+      padding: 0 2.5rem 0 5.25rem;
+    }
+
+    .profile-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.95fr);
+      column-gap: 3rem;
+      align-items: start;
+    }
+
+    /* Field Labels */
+    .field-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--label-grey);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    /* Sharp-Cornered Inputs & Textarea */
+    .text-input,
+    .textarea-input {
+      width: 100%;
+      border: 1px solid var(--border-grey);
+      border-radius: 0;
+      background-color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input {
+      height: 36px;
+      padding: 0 0.7rem;
+    }
+
+    .textarea-input {
+      height: 102px;
+      padding: 0.6rem 0.7rem;
+      resize: vertical;
+    }
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+      color: var(--placeholder-grey);
+      letter-spacing: 0.11em;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--brand-purple);
+    }
+
+    /* Phone Number Split Input */
+    .phone-row {
+      display: flex;
+      align-items: stretch;
+      gap: 3px;
+    }
+
+    .country-flag-box {
+      width: 62px;
+      height: 36px;
+      border: 1px solid var(--border-grey);
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .country-flag-box svg {
+      width: 32px;
+      height: 18px;
+      display: block;
+    }
+
+    /* Stacked Social Links */
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+    }
+
+    /* Resume File Upload Box */
+    .upload-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: 100%;
+      height: 36px;
+      padding: 0 0.65rem;
+      border: 1px solid var(--border-grey);
+      background-color: #ffffff;
+      color: var(--label-grey);
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--brand-purple);
+      background-color: #faf8fb;
+    }
+
+    .upload-box svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: #666666;
+    }
+
+    .upload-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sr-only-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Done Pill Button */
+    .btn-done {
+      width: 100%;
+      height: 44px;
+      margin-top: 0.35rem;
+      background-color: var(--brand-purple);
+      color: #ffffff;
+      border: none;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-done:hover {
+      background-color: var(--brand-purple-hover);
+    }
+
+    .btn-done:active {
+      transform: scale(0.99);
+    }
+
+    /* Right Column: Profile Picture & Skills */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      padding-top: 2.35rem;
+    }
+
+    .avatar-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 3.1rem;
+    }
+
+    .avatar-upload-trigger {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%);
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 0.75rem;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .avatar-upload-trigger:hover {
+      box-shadow: 0 0 0 3px rgba(83, 59, 104, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .avatar-upload-trigger svg,
+    .avatar-upload-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .avatar-caption {
+      font-size: 0.92rem;
+      color: var(--label-grey);
+      letter-spacing: 0.12em;
+    }
+
+    /* Skills & Technologies Pills */
+    .skills-section .field-label {
+      margin-bottom: 0.65rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem 0.38rem;
+    }
+
+    .skill-pill {
+      background-color: #ffffff;
+      color: #2b2b2b;
+      border: 1px solid #4f4f4f;
+      border-radius: 9999px;
+      padding: 0.36rem 0.88rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--brand-purple);
+      background-color: #f6f2f8;
+    }
+
+    .skill-pill[aria-pressed='true'] {
+      background-color: var(--brand-purple);
+      border-color: var(--brand-purple);
+      color: #ffffff;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 880px) {
+      .header-banner {
+        padding: 0.95rem 2.25rem 0.95rem 1.75rem;
+      }
+
+      .profile-container {
+        padding: 0 1.75rem;
+      }
+
+      .profile-form {
+        grid-template-columns: 1fr;
+        row-gap: 1.5rem;
+      }
+
+      .right-column {
+        order: -1;
+        padding-top: 0.5rem;
+      }
+
+      .avatar-section {
+        margin-bottom: 1.75rem;
+      }
+
+      .skills-section {
+        margin-bottom: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-banner">
+      <h1>SET UP YOUR PROFILE</h1>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <form class="profile-form" action="#" method="post">
+      <!-- Left Column: Profile Form Fields -->
+      <div class="left-column">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="full-name" class="field-label">Full Name</label>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            class="text-input"
+            required
+          />
+        </div>
+
+        <!-- Profile Description -->
+        <div class="form-group">
+          <label for="profile-desc" class="field-label">Profile Description</label>
+          <textarea
+            id="profile-desc"
+            name="profileDescription"
+            class="textarea-input"
+          ></textarea>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone-number" class="field-label">Phone Number</label>
+          <div class="phone-row">
+            <div class="country-flag-box" title="United States (+1)" aria-label="Country code: United States">
+              <!-- US Flag SVG -->
+              <svg viewBox="0 0 64 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="64" height="36" fill="#ffffff" />
+                <g fill="#b22234">
+                  <rect y="0" width="64" height="2.77" />
+                  <rect y="5.54" width="64" height="2.77" />
+                  <rect y="11.08" width="64" height="2.77" />
+                  <rect y="16.62" width="64" height="2.77" />
+                  <rect y="22.15" width="64" height="2.77" />
+                  <rect y="27.69" width="64" height="2.77" />
+                  <rect y="33.23" width="64" height="2.77" />
+                </g>
+                <rect width="26" height="19.38" fill="#3c3b6e" />
+                <g fill="#ffffff">
+                  <circle cx="4.5" cy="3.5" r="0.9" />
+                  <circle cx="9.5" cy="3.5" r="0.9" />
+                  <circle cx="14.5" cy="3.5" r="0.9" />
+                  <circle cx="19.5" cy="3.5" r="0.9" />
+                  <circle cx="7" cy="6.5" r="0.9" />
+                  <circle cx="12" cy="6.5" r="0.9" />
+                  <circle cx="17" cy="6.5" r="0.9" />
+                  <circle cx="22" cy="6.5" r="0.9" />
+                  <circle cx="4.5" cy="9.5" r="0.9" />
+                  <circle cx="9.5" cy="9.5" r="0.9" />
+                  <circle cx="14.5" cy="9.5" r="0.9" />
+                  <circle cx="19.5" cy="9.5" r="0.9" />
+                  <circle cx="7" cy="12.5" r="0.9" />
+                  <circle cx="12" cy="12.5" r="0.9" />
+                  <circle cx="17" cy="12.5" r="0.9" />
+                  <circle cx="22" cy="12.5" r="0.9" />
+                  <circle cx="4.5" cy="15.5" r="0.9" />
+                  <circle cx="9.5" cy="15.5" r="0.9" />
+                  <circle cx="14.5" cy="15.5" r="0.9" />
+                  <circle cx="19.5" cy="15.5" r="0.9" />
+                </g>
+              </svg>
+            </div>
+            <input
+              type="tel"
+              id="phone-number"
+              name="phoneNumber"
+              class="text-input"
+            />
+          </div>
+        </div>
+
+        <!-- Social Links -->
+        <div class="form-group">
+          <span class="field-label">Social Links</span>
+          <div class="social-stack">
+            <input
+              type="url"
+              name="linkedin"
+              class="text-input"
+              placeholder="LinkedIn"
+              aria-label="LinkedIn"
+            />
+            <input
+              type="url"
+              name="tiktok"
+              class="text-input"
+              placeholder="TikTok"
+              aria-label="TikTok"
+            />
+            <input
+              type="url"
+              name="facebook"
+              class="text-input"
+              placeholder="FaceBook"
+              aria-label="FaceBook"
+            />
+            <input
+              type="url"
+              name="instagram"
+              class="text-input"
+              placeholder="Instagram"
+              aria-label="Instagram"
+            />
+          </div>
+        </div>
+
+        <!-- Upload Resume -->
+        <div class="form-group">
+          <span class="field-label">Upload Resume</span>
+          <label class="upload-box" for="resume-file">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.35"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" />
+              <path d="M12 13v6" />
+              <path d="m9.5 15.5 2.5-2.5 2.5 2.5" />
+            </svg>
+            <span class="upload-text" id="resume-label">
+              Upload File (Max Size: 500 MB)
+            </span>
+            <input
+              type="file"
+              id="resume-file"
+              name="resume"
+              class="sr-only-input"
+              accept=".pdf,.doc,.docx"
+            />
+          </label>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-done">Done</button>
+      </div>
+
+      <!-- Right Column: Avatar & Skills -->
+      <div class="right-column">
+        <!-- Profile Picture -->
+        <div class="avatar-section">
+          <label
+            for="avatar-file"
+            class="avatar-upload-trigger"
+            id="avatar-preview-box"
+            title="Click to upload profile picture"
+          >
+            <svg
+              id="avatar-placeholder-svg"
+              viewBox="0 0 160 160"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Fluffy White Cloud -->
+              <path
+                d="M54 46h46a8.5 8.5 0 0 0 0-17 14.5 14.5 0 0 0-28-3.5A10.5 10.5 0 0 0 54 36a8.5 8.5 0 0 0 0 10z"
+                fill="#ffffff"
+              />
+              <!-- Back Light-Green Hill -->
+              <path
+                d="M0 108 C 36 108, 60 118, 92 116 C 118 114, 140 124, 160 132 L 160 160 L 0 160 Z"
+                fill="#c2e078"
+              />
+              <!-- Front Olive-Green Hill -->
+              <path
+                d="M0 142 C 28 138, 52 122, 84 122 C 114 122, 136 130, 160 128 L 160 160 L 0 160 Z"
+                fill="#809e08"
+              />
+            </svg>
+            <input
+              type="file"
+              id="avatar-file"
+              name="profilePicture"
+              class="sr-only-input"
+              accept="image/*"
+            />
+          </label>
+          <span class="avatar-caption">Profile Picture</span>
+        </div>
+
+        <!-- Skills & Technologies -->
+        <div class="skills-section">
+          <span class="field-label">Skills & Technologies</span>
+          <div class="skills-list" role="group" aria-label="Skills and Technologies">
+            <button type="button" class="skill-pill" aria-pressed="false">Figma</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Laravel</button>
+            <button type="button" class="skill-pill" aria-pressed="false">JavaScript</button>
+            <button type="button" class="skill-pill" aria-pressed="false">React.js</button>
+            <button type="button" class="skill-pill" aria-pressed="false">MongoDB</button>
+            <button type="button" class="skill-pill" aria-pressed="false">MySQL</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Node.js</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Draw.io</button>
+            <button type="button" class="skill-pill" aria-pressed="false">HTML</button>
+            <button type="button" class="skill-pill" aria-pressed="false">CSS</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Phyton</button>
+            <button type="button" class="skill-pill" aria-pressed="false">PHP</button>
+            <button type="button" class="skill-pill" aria-pressed="false">C++</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Oracle Java</button>
+            <button type="button" class="skill-pill" aria-pressed="false">VS Code</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Flutter</button>
+            <button type="button" class="skill-pill" aria-pressed="false">GitHub</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    // Toggleable Skill Pills
+    document.querySelectorAll('.skill-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const isPressed = pill.getAttribute('aria-pressed') === 'true';
+        pill.setAttribute('aria-pressed', String(!isPressed));
+      });
+    });
+
+    // Resume File Name Preview
+    const resumeInput = document.getElementById('resume-file');
+    const resumeLabel = document.getElementById('resume-label');
+    resumeInput.addEventListener('change', () => {
+      if (resumeInput.files && resumeInput.files[0]) {
+        resumeLabel.textContent = resumeInput.files[0].name;
+      }
+    });
+
+    // Profile Picture Live Preview
+    const avatarInput = document.getElementById('avatar-file');
+    const avatarBox = document.getElementById('avatar-preview-box');
+    const avatarSvg = document.getElementById('avatar-placeholder-svg');
+    avatarInput.addEventListener('change', () => {
+      const file = avatarInput.files && avatarInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        let img = avatarBox.querySelector('img');
+        if (!img) {
+          img = document.createElement('img');
+          img.alt = 'Profile Picture Preview';
+          avatarBox.insertBefore(img, avatarInput);
+        }
+        img.src = e.target.result;
+        if (avatarSvg) avatarSvg.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>

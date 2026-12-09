@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Select Your Role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #fbfbfc;
+      --heading-mauve: #a492a3;
+      --label-grey: #6b6b6b;
+      --brand-purple: #533b68;
+      --sky-top: #bce6ff;
+      --sky-bottom: #e8f7ff;
+      --hill-light: #c2e078;
+      --hill-dark: #809e08;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--label-grey);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .role-container {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-top: -2rem;
+    }
+
+    .page-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      color: var(--heading-mauve);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 5rem;
+    }
+
+    .roles-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 6rem;
+      flex-wrap: wrap;
+    }
+
+    .role-card {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.2s ease;
+    }
+
+    .role-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .avatar-circle {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 75%);
+      margin-bottom: 1.4rem;
+      position: relative;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .role-card:hover .avatar-circle,
+    .role-card:focus-visible .avatar-circle {
+      box-shadow: 0 0 0 3px rgba(83, 59, 104, 0.35);
+    }
+
+    .role-card[aria-pressed='true'] .avatar-circle {
+      box-shadow: 0 0 0 3px var(--brand-purple);
+    }
+
+    .avatar-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .role-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--label-grey);
+      letter-spacing: 0.13em;
+      transition: color 0.2s ease;
+    }
+
+    .role-card:hover .role-label,
+    .role-card[aria-pressed='true'] .role-label {
+      color: var(--brand-purple);
+    }
+
+    @media (max-width: 760px) {
+      .role-container {
+        margin-top: 0;
+      }
+
+      .page-title {
+        margin-bottom: 3rem;
+      }
+
+      .roles-grid {
+        gap: 3rem;
+      }
+
+      .avatar-circle {
+        width: 136px;
+        height: 136px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="role-container">
+    <h1 class="page-title">WHAT ARE YOU?</h1>
+
+    <div class="roles-grid" role="group" aria-label="Select your role">
+      <!-- Administrator -->
+      <button type="button" class="role-card" aria-pressed="false">
+        <div class="avatar-circle">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Fluffy White Cloud -->
+            <path
+              d="M54 46h46a8.5 8.5 0 0 0 0-17 14.5 14.5 0 0 0-28-3.5A10.5 10.5 0 0 0 54 36a8.5 8.5 0 0 0 0 10z"
+              fill="#ffffff"
+            />
+            <!-- Back Light-Green Hill -->
+            <path
+              d="M0 108 C 36 108, 60 118, 92 116 C 118 114, 140 124, 160 132 L 160 160 L 0 160 Z"
+              fill="#c2e078"
+            />
+            <!-- Front Olive-Green Hill -->
+            <path
+              d="M0 142 C 28 138, 52 122, 84 122 C 114 122, 136 130, 160 128 L 160 160 L 0 160 Z"
+              fill="#809e08"
+            />
+          </svg>
+        </div>
+        <span class="role-label">Administrator</span>
+      </button>
+
+      <!-- Fresh Graduates -->
+      <button type="button" class="role-card" aria-pressed="false">
+        <div class="avatar-circle">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Fluffy White Cloud -->
+            <path
+              d="M54 46h46a8.5 8.5 0 0 0 0-17 14.5 14.5 0 0 0-28-3.5A10.5 10.5 0 0 0 54 36a8.5 8.5 0 0 0 0 10z"
+              fill="#ffffff"
+            />
+            <!-- Back Light-Green Hill -->
+            <path
+              d="M0 108 C 36 108, 60 118, 92 116 C 118 114, 140 124, 160 132 L 160 160 L 0 160 Z"
+              fill="#c2e078"
+            />
+            <!-- Front Olive-Green Hill -->
+            <path
+              d="M0 142 C 28 138, 52 122, 84 122 C 114 122, 136 130, 160 128 L 160 160 L 0 160 Z"
+              fill="#809e08"
+            />
+          </svg>
+        </div>
+        <span class="role-label">Fresh Graduates</span>
+      </button>
+
+      <!-- Project Coordinator -->
+      <button type="button" class="role-card" aria-pressed="false">
+        <div class="avatar-circle">
+          <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Fluffy White Cloud -->
+            <path
+              d="M54 46h46a8.5 8.5 0 0 0 0-17 14.5 14.5 0 0 0-28-3.5A10.5 10.5 0 0 0 54 36a8.5 8.5 0 0 0 0 10z"
+              fill="#ffffff"
+            />
+            <!-- Back Light-Green Hill -->
+            <path
+              d="M0 108 C 36 108, 60 118, 92 116 C 118 114, 140 124, 160 132 L 160 160 L 0 160 Z"
+              fill="#c2e078"
+            />
+            <!-- Front Olive-Green Hill -->
+            <path
+              d="M0 142 C 28 138, 52 122, 84 122 C 114 122, 136 130, 160 128 L 160 160 L 0 160 Z"
+              fill="#809e08"
+            />
+          </svg>
+        </div>
+        <span class="role-label">Project Coordinator</span>
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const roleCards = document.querySelectorAll('.role-card');
+    roleCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        roleCards.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+        card.setAttribute('aria-pressed', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
