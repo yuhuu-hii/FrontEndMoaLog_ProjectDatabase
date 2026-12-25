@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Set Up Your Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link ke fail CSS -->
+  <link rel="stylesheet" href="setup_pfp.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div class="header-banner">
+      <h1>SET UP YOUR PROFILE</h1>
+    </div>
+  </header>
+
+  <main class="profile-container">
+    <form class="profile-form" action="role.html" method="get">
+      <!-- Left Column: Profile Form Fields -->
+      <div class="left-column">
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="full-name" class="field-label">Full Name</label>
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            class="text-input"
+            required
+          />
+        </div>
+
+        <!-- Academic Bg -->
+        <div class="form-group">
+          <label for="academic-bg" class="field-label">Academic Background</label>
+          <input
+            type="text"
+            id="academic-bg"
+            name="academicBackground"
+            class="text-input"
+            placeholder="e.g. B.Sc. Software Engineering"
+          />
+        </div>
+
+        <!-- Profile Description -->
+        <div class="form-group">
+          <label for="profile-desc" class="field-label">Profile Description</label>
+          <textarea
+            id="profile-desc"
+            name="profileDescription"
+            class="textarea-input"
+          ></textarea>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="phone-number" class="field-label">Phone Number</label>
+          <input
+            type="tel"
+            id="phone-number"
+            name="phoneNumber"
+            class="text-input"
+            placeholder="(+60) 12-345-6789"
+            autocomplete="tel"
+          />
+        </div>
+
+        <!-- Social Links -->
+        <div class="form-group">
+          <span class="field-label">Social Links</span>
+          <div class="social-stack">
+            <input
+              type="url"
+              name="linkedin"
+              class="text-input"
+              placeholder="LinkedIn"
+              aria-label="LinkedIn"
+            />
+          </div>
+        </div>
+
+        <!-- Upload Resume -->
+        <div class="form-group">
+          <label for="resume-file" class="field-label">Upload Resume</label>
+          <div class="file-picker-box">
+            <input
+              type="file"
+              id="resume-file"
+              name="resume"
+              class="native-file-input"
+              accept=".pdf,.doc,.docx"
+            />
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-done">Done</button>
+      </div>
+
+      <!-- Right Column: Avatar & Skills -->
+      <div class="right-column">
+        <!-- Profile Picture -->
+        <div class="avatar-section">
+          <label
+            for="avatar-file"
+            class="avatar-upload-trigger"
+            id="avatar-preview-box"
+            title="Click to upload profile picture"
+          >
+            <svg
+              id="avatar-placeholder-svg"
+              viewBox="0 0 160 160"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <!-- Fluffy White Cloud -->
+              <path
+                d="M54 46h46a8.5 8.5 0 0 0 0-17 14.5 14.5 0 0 0-28-3.5A10.5 10.5 0 0 0 54 36a8.5 8.5 0 0 0 0 10z"
+                fill="#ffffff"
+              />
+              <!-- Back Light-Green Hill -->
+              <path
+                d="M0 108 C 36 108, 60 118, 92 116 C 118 114, 140 124, 160 132 L 160 160 L 0 160 Z"
+                fill="#c2e078"
+              />
+              <!-- Front Olive-Green Hill -->
+              <path
+                d="M0 142 C 28 138, 52 122, 84 122 C 114 122, 136 130, 160 128 L 160 160 L 0 160 Z"
+                fill="#809e08"
+              />
+            </svg>
+            <input
+              type="file"
+              id="avatar-file"
+              name="profilePicture"
+              class="sr-only-input"
+              accept="image/*"
+            />
+          </label>
+          <span class="avatar-caption">Profile Picture</span>
+        </div>
+
+        <!-- Skills & Technologies -->
+        <div class="skills-section">
+          <span class="field-label">Skills & Technologies</span>
+          <div class="skills-list" role="group" aria-label="Skills and Technologies">
+            <button type="button" class="skill-pill" aria-pressed="false">Figma</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Laravel</button>
+            <button type="button" class="skill-pill" aria-pressed="false">JavaScript</button>
+            <button type="button" class="skill-pill" aria-pressed="false">React.js</button>
+            <button type="button" class="skill-pill" aria-pressed="false">MongoDB</button>
+            <button type="button" class="skill-pill" aria-pressed="false">MySQL</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Node.js</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Draw.io</button>
+            <button type="button" class="skill-pill" aria-pressed="false">HTML</button>
+            <button type="button" class="skill-pill" aria-pressed="false">CSS</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Phyton</button>
+            <button type="button" class="skill-pill" aria-pressed="false">PHP</button>
+            <button type="button" class="skill-pill" aria-pressed="false">C++</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Oracle Java</button>
+            <button type="button" class="skill-pill" aria-pressed="false">VS Code</button>
+            <button type="button" class="skill-pill" aria-pressed="false">Flutter</button>
+            <button type="button" class="skill-pill" aria-pressed="false">GitHub</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Link ke fail JS -->
+  <script src="setup_pfp.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Coordinator Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="pfp_coordinator.css" />
+</head>
+<body>
+  <!-- Top Navigation (seragam kiri-membulat) -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Coordinator Navigation">
+      <a href="pfp_coordinator.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="application_review.html">Application Review</a></li>
+          <li><a href="all_projects.html">All Projects</a></li>
+          <li><a href="pfp_coordinator.html">Dashboard</a></li>
+        </ul>
+
+        <a href="pfp_coordinator.html" class="nav-avatar active-avatar" id="nav-avatar-box" title="Coordinator Profile">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="profile-container">
+    <!-- Profile Header Card -->
+    <section class="profile-header-card" aria-label="Coordinator Information">
+      <div class="profile-avatar-lg" id="coord-avatar-lg" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="27" r="13" fill="#ffffff" />
+          <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <div class="profile-meta">
+        <div class="profile-top-row">
+          <div>
+            <h1 class="coord-name" id="coord-name">Coordinator name</h1>
+            <p class="coord-role-line">
+              <span id="coord-position">Project Coordinator</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span id="coord-email"> coordinator@gmail.com</span>
+          </span>
+
+          <span class="contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span id="coord-phone">(+60)12-345-6789</span>
+          </span>
+
+          <a href="https://linkedin.com/in/orked" target="_blank" rel="noopener" class="contact-item contact-link" id="coord-linkedin-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+            <span id="coord-linkedin">https://linkedin.com/orked</span>
+          </a>
+        </div>
+
+        <div class="coord-bio-box">
+          <p id="coord-bio">[coordinator's descriptions]</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-section" aria-label="Coordinator Statistics">
+      <div class="stats-grid">
+        <article class="stat-item">
+          <p class="stat-number" id="stat-freshgrads">57</p>
+          <p class="stat-label">freshgrads assigned</p>
+        </article>
+
+        <article class="stat-item">
+          <p class="stat-number" id="stat-launched">57</p>
+          <p class="stat-label">projects launched</p>
+        </article>
+
+        <article class="stat-item">
+          <p class="stat-number" id="stat-portfolios">57</p>
+          <p class="stat-label">verified portfolios</p>
+        </article>
+      </div>
+
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Launched Projects (Compact, Top 5 Newest) -->
+    <section class="projects-section" aria-label="Launched Projects">
+      <div class="projects-header">
+        <h2 class="section-title">Launched Projects</h2>
+        <a href="all_projects.html" class="btn-view-more" id="btn-view-more">View More</a>
+      </div>
+      <div class="projects-list" id="launched-projects-container"></div>
+    </section>
+  </main>
+
+  <!-- Edit Project Modal -->
+  <dialog class="cp-dialog" id="edit-project-dialog">
+    <form method="dialog" class="cp-dialog-form" id="edit-project-form">
+      <h2 class="dialog-title">Edit Project</h2>
+
+      <label class="field-label" for="input-proj-title">Project Title</label>
+      <input type="text" id="input-proj-title" class="field-input" required />
+
+      <label class="field-label" for="input-proj-status">Status</label>
+      <select id="input-proj-status" class="field-input">
+        <option value="Open">Open</option>
+        <option value="Active">Active</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-cancel" id="btn-cancel-project">Cancel</button>
+        <button type="submit" class="btn-save">Save Project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="pfp_coordinator.js"></script>
+</body>
+</html>

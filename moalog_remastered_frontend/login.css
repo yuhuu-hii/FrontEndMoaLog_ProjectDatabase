@@ -1,0 +1,349 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --brand-purple: #533b68;
+  --brand-purple-hover: #432f54;
+  --text-dark: #4a4a4a;
+  --text-muted: #767676;
+  --border-grey: #7a7a7a;
+  --link-blue: #1558c0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Main Split Layout */
+.split-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Left Brand Panel */
+.brand-panel {
+  width: 47.5%;
+  background-color: var(--brand-purple);
+  color: #ffffff;
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 3.5rem 3rem 4%;
+}
+
+.brand-content {
+  max-width: 390px;
+}
+
+.logo-wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.25rem;
+}
+
+.logo-icon {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 0.35rem;
+}
+
+.logo-text {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.brand-headline {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.65rem;
+  line-height: 1.3;
+  margin-bottom: 0.25rem;
+}
+
+.brand-subheadline {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+.brand-description {
+  font-family: 'Lora', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.22rem;
+  line-height: 1.38;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+/* Right Auth Panel */
+.auth-panel {
+  width: 52.5%;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+}
+
+.auth-header {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 3.75rem;
+  padding-left: 1.5rem;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  font-family: 'Archivo Black', 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s ease;
+  text-decoration: none;
+}
+
+.tab-btn.active {
+  font-size: 1.35rem;
+  color: #635b5b;
+}
+
+.tab-btn.inactive {
+  font-size: 1.15rem;
+  color: #a492a3;
+}
+
+.tab-btn.inactive:hover {
+  opacity: 0.8;
+}
+
+/* Form Box */
+.auth-form {
+  width: 100%;
+  max-width: 365px;
+}
+
+.input-group {
+  margin-bottom: 1.85rem;
+}
+
+.input-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #555555;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-field {
+  width: 100%;
+  height: 42px;
+  padding: 0 2.5rem 0 0.75rem;
+  border: 1px solid #c9ced6;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: #333333;
+  background-color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: #777777;
+  letter-spacing: 0.11em;
+}
+
+.input-field:focus {
+  border-color: var(--brand-purple);
+}
+
+.input-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #8c8c8c;
+  pointer-events: none;
+}
+
+/* Remember Me & Forgot Password */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -0.5rem;
+  margin-bottom: 1.65rem;
+  font-size: 0.85rem;
+}
+
+.remember-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #555555;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-label input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: checkbox;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #1877f2;
+}
+
+.remember-label input[type='checkbox']::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.12s ease-in-out;
+  background-color: var(--brand-purple);
+}
+
+.remember-label input[type='checkbox']:checked::before {
+  transform: scale(1);
+}
+
+.forgot-link {
+  color: #1877f2;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Primary Submit Button */
+.btn-submit {
+  width: 100%;
+  height: 44px;
+  background-color: var(--brand-purple);
+  color: #ffffff;
+  border: none;
+  border-radius: 9999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--brand-purple-hover);
+}
+
+.btn-submit:active {
+  transform: scale(0.99);
+}
+
+/* Social Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.5rem 0 1.4rem;
+  color: #666666;
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #888888;
+}
+
+.divider span {
+  padding: 0 1.15rem;
+}
+
+/* Social Buttons */
+.social-login {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.social-btn svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 860px) {
+  .split-container {
+    flex-direction: column;
+  }
+
+  .brand-panel {
+    width: 100%;
+    border-radius: 0 0 16px 16px;
+    padding: 2.5rem 1.75rem;
+  }
+
+  .auth-panel {
+    width: 100%;
+    padding: 2.5rem 1.5rem 3.5rem;
+  }
+
+  .auth-header {
+    padding-left: 0;
+    max-width: 365px;
+    margin-bottom: 2.5rem;
+  }
+}

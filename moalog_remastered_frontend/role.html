@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Select Your Role</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link ke fail CSS -->
+  <link rel="stylesheet" href="role.css" />
+</head>
+<body>
+  <main class="role-container">
+    <h1 class="page-title">WHAT ARE YOU?</h1>
+
+        <div class="roles-grid" role="group" aria-label="Select your role">
+      <!-- Administrator -->
+      <button type="button" id="admin_card" class="role-card" data-role="admin" aria-pressed="false">
+        <div class="avatar-circle">
+          <img src="images/admin.jpg" alt="Administrator" />
+        </div>
+        <span class="role-label">Administrator</span>
+      </button>
+
+      <!-- Fresh Graduates -->
+      <button type="button" id="freshgrad_card" class="role-card" data-role="freshgrad" aria-pressed="false">
+        <div class="avatar-circle">
+          <img src="images/freshgrad.jpg" alt="Fresh Graduate" />
+        </div>
+        <span class="role-label">Fresh Graduates</span>
+      </button>
+
+      <!-- Project Coordinator -->
+      <button type="button" id="coordinator_card" class="role-card" data-role="coordinator" aria-pressed="false">
+        <div class="avatar-circle">
+          <img src="images/coordinator.jpg" alt="Project Coordinator" />
+        </div>
+        <span class="role-label">Project Coordinator</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script src="role.js"></script>
+</body>
+</html>

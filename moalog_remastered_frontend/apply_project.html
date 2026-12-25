@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Application Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="apply_project.css" />
+</head>
+<body>
+  <!-- Top Navigation (seragam dengan halaman MoaLog) -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="pfp_freshgrad.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="pfp_freshgrad.html">Profile</a></li>
+          <li><a href="discover.html" class="active">Discover</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" id="nav-avatar-box" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="apply-container">
+    <div class="form-header-row">
+      <div>
+        <h1 class="page-title">APPLICATION FORM</h1>
+        <p class="project-context" id="project-context">Applying for: PROJECT TEST DATABASE</p>
+      </div>
+      <a href="project_details.html" class="btn-back-link" id="btn-back-details">← Back to Details</a>
+    </div>
+
+    <div class="apply-layout">
+      <!-- Form Column -->
+      <form class="apply-form" id="application-form" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="applicant-name">Name</label>
+          <input
+            type="text"
+            id="applicant-name"
+            class="field-input"
+            placeholder="[Auto fill-in]"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="applicant-phone">Phone Number</label>
+          <div class="phone-row">
+            <select id="country-code" class="country-select" aria-label="Country code">
+              <option value="+60" selected>🇲🇾 +60</option>
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+65">🇸🇬 +65</option>
+              <option value="+44">🇬🇧 +44</option>
+            </select>
+            <input
+              type="tel"
+              id="applicant-phone"
+              class="field-input"
+              placeholder="[Auto fill-in]"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="applicant-email">Email</label>
+          <input
+            type="email"
+            id="applicant-email"
+            class="field-input"
+            placeholder="[Auto fill-in]"
+            required
+          />
+        </div>
+
+        <!-- Fungsi baru: pilih position yang ditawarkan projek -->
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="position-select">Position Offered</label>
+            <span class="field-hint" id="position-slot-hint">Select available role</span>
+          </div>
+          <select id="position-select" class="field-input" required>
+            <!-- Dijana oleh apply-project.js -->
+          </select>
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label class="field-label" for="reason-input">Reason to Apply (350 words)</label>
+            <span class="word-counter" id="word-counter">0 / 350 words</span>
+          </div>
+          <textarea
+            id="reason-input"
+            class="field-input field-textarea"
+            rows="5"
+            placeholder="Share why you are a great fit for this position..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="resume-file">Resume</label>
+          <div class="resume-box">
+            <label for="resume-file" class="resume-file-trigger">
+              <span class="cloud-icon" aria-hidden="true">☁</span>
+              <span class="resume-filename" id="resume-filename">Auto_fill-in_resume.pdf</span>
+            </label>
+            <input type="file" id="resume-file" accept=".pdf,.doc,.docx" hidden />
+            <button type="button" class="view-resume-btn" id="btn-view-resume">View resume</button>
+          </div>
+        </div>
+
+        <div class="checkbox-list">
+          <label class="checkbox-item">
+            <input type="checkbox" id="agree-contribute" required />
+            <span>I agree that I am willing to contribute the project with my best</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="agree-roles" required />
+            <span>I agree that I will accept any roles that will be assigned to me</span>
+          </label>
+        </div>
+
+        <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn-submit" id="btn-submit">Submit Application</button>
+      </form>
+
+      <!-- Illustration Column -->
+      <aside class="illustration-panel" aria-hidden="true">
+        <svg viewBox="0 0 380 380" fill="none" xmlns="http://www.w3.org/2000/svg" class="desk-illustration">
+          <!-- Clock -->
+          <circle cx="235" cy="86" r="46" fill="#e6cf6b" />
+          <circle cx="235" cy="86" r="37" fill="#fffdf5" />
+          <line x1="235" y1="86" x2="235" y2="60" stroke="#4a3763" stroke-width="4" stroke-linecap="round" />
+          <line x1="235" y1="86" x2="257" y2="96" stroke="#4a3763" stroke-width="4" stroke-linecap="round" />
+          <circle cx="235" cy="86" r="4" fill="#4a3763" />
+
+          <!-- Calendar / Desk base -->
+          <polygon points="150,210 340,210 365,305 175,305" fill="#fff8d6" />
+          <path d="M148 210 L340 210 L348 232 L140 232 Z" fill="#ebd05c" />
+          <line x1="185" y1="232" x2="205" y2="305" stroke="#e4cf86" stroke-width="2" />
+          <line x1="225" y1="232" x2="245" y2="305" stroke="#e4cf86" stroke-width="2" />
+          <line x1="265" y1="232" x2="285" y2="305" stroke="#e4cf86" stroke-width="2" />
+          <line x1="305" y1="232" x2="325" y2="305" stroke="#e4cf86" stroke-width="2" />
+          <line x1="158" y1="258" x2="352" y2="258" stroke="#e4cf86" stroke-width="2" />
+          <line x1="167" y1="283" x2="359" y2="283" stroke="#e4cf86" stroke-width="2" />
+
+          <!-- Person -->
+          <circle cx="272" cy="144" r="15" fill="#2b1e3d" />
+          <path d="M256 144c0-14 29-18 32 2l4 24h-13l-6-16-17-10z" fill="#2b1e3d" />
+          <path d="M262 162h24l10 46h-32l-2-46z" fill="#7c6396" />
+          <path d="M268 208h28l-14 66h-16l6-50-24-4v-12h26z" fill="#463361" />
+          <path d="M250 274h18l6 15h-24v-15z" fill="#e6b85c" />
+          <path d="M276 274h18l8 14h-26v-14z" fill="#e6b85c" />
+
+          <!-- Laptop -->
+          <polygon points="196,204 268,204 256,220 184,220" fill="#533b68" />
+          <polygon points="214,166 268,166 258,206 204,206" fill="#d9d1e6" />
+          <path d="M268 175l22 16-8 10-20-12" stroke="#f0c78a" stroke-width="7" stroke-linecap="round" />
+        </svg>
+      </aside>
+    </div>
+  </main>
+
+  <script src="apply_project.js"></script>
+</body>
+</html>

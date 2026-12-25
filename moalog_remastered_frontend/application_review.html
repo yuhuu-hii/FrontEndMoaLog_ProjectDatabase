@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Application Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="application_review.css" />
+</head>
+<body>
+  <!-- Top Navigation (seragam kiri-membulat) -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Coordinator Navigation">
+      <a href="pfp_coordinator.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="application_review.html" class="active">Application Review</a></li>
+          <li><a href="all_projects.html">All Projects</a></li>
+          <li><a href="pfp_coordinator.html">Dashboard</a></li>
+        </ul>
+
+        <a href="pfp_coordinator.html" class="nav-avatar" id="nav-avatar-box" title="Coordinator Profile">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main class="review-container">
+    <header class="review-header-row">
+      <div>
+        <h1 class="page-title">APPLICATION REVIEW</h1>
+        <div class="search-wrap">
+          <label for="review-search" class="search-label">Search</label>
+          <div class="search-input-box">
+            <input
+              type="search"
+              id="review-search"
+              class="search-input"
+              placeholder="Name, skill, project ID..."
+              aria-label="Search applications"
+            />
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-pills" aria-label="Application Summary">
+        <div class="summary-pill">
+          <span>Applicants</span>
+          <strong id="count-applicants">0</strong>
+        </div>
+        <div class="summary-pill">
+          <span>Accepted</span>
+          <strong id="count-accepted">0</strong>
+        </div>
+        <div class="summary-pill">
+          <span>Rejected</span>
+          <strong id="count-rejected">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Merged Table Panel -->
+    <section class="panel-card" aria-label="Applications Table">
+      <div class="panel-toolbar">
+        <div class="toolbar-left">
+          <select id="filter-status" class="toolbar-select" aria-label="Filter by status">
+            <option value="all">Status: All</option>
+            <option value="pending">Pending</option>
+            <option value="accepted">Accepted</option>
+            <option value="rejected">Rejected</option>
+          </select>
+
+          <select id="sort-by" class="toolbar-select" aria-label="Sort applications">
+            <option value="bil">Sort By: Bil</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="project">Project ID</option>
+            <option value="status">Status</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn-export" id="btn-export-report">
+          Export Report
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th>Bil</th>
+              <th>Name</th>
+              <th>Skill</th>
+              <th>Project ID</th>
+              <th>Status</th>
+              <th class="col-action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="applications-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="application_review.js"></script>
+</body>
+</html>

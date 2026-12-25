@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Resource Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="resource.css" />
+</head>
+<body>
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Coordinator Navigation">
+      <a href="pfp_coordinator.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z" fill="#FFFFFF" />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="application_review.html">Application Review</a></li>
+          <li><a href="all_projects.html" class="active">All Projects</a></li>
+          <li><a href="pfp_coordinator.html">Dashboard</a></li>
+        </ul>
+        <a href="pfp_coordinator.html" class="nav-avatar" id="nav-avatar-box" title="Coordinator Profile"></a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="rm-container">
+    <header class="rm-header">
+      <div>
+        <h1 class="page-title">RESOURCE MANAGEMENT</h1>
+        <a href="all_projects.html" class="back-link">← Kembali ke All Projects</a>
+      </div>
+      <button type="button" class="btn-purple" id="btn-add-resource">+ Add Resource</button>
+    </header>
+
+    <div class="rm-grid">
+      <section class="rm-card">
+        <div class="card-top">
+          <h2 class="card-title">AVAILABLE RESOURCE</h2>
+          <input type="search" id="resource-search" class="search-pill" placeholder="Search resource..." />
+        </div>
+        <table class="rm-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Qty</th>
+            </tr>
+          </thead>
+          <tbody id="available-tbody"></tbody>
+        </table>
+      </section>
+
+      <div class="right-stack">
+        <section class="rm-card">
+          <h2 class="card-title">RESOURCE ALLOCATION</h2>
+          <form id="allocation-form" class="alloc-form">
+            <label class="field-label" for="select-resource">Resource</label>
+            <select id="select-resource" class="field-select" required></select>
+
+            <label class="field-label" for="input-task">Task / Project</label>
+            <input type="text" id="input-task" class="field-select" value="General Project" required />
+
+            <label class="field-label" for="input-qty">Quantity</label>
+            <input type="number" id="input-qty" class="field-select" min="1" value="1" required />
+
+            <button type="submit" class="btn-purple">Assign Resource</button>
+          </form>
+        </section>
+
+        <section class="rm-card">
+          <h2 class="card-title">CURRENT ASSIGNMENT</h2>
+          <table class="rm-table">
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Task</th>
+                <th>Qty</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="assignments-tbody"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="add-resource-dialog" class="rm-dialog">
+    <form method="dialog" id="add-resource-form" class="alloc-form">
+      <h2 class="card-title">Add Resource</h2>
+      <label class="field-label" for="res-name">Resource Name</label>
+      <input type="text" id="res-name" class="field-select" placeholder="e.g. designer UI" required />
+      <label class="field-label" for="res-type">Type</label>
+      <input type="text" id="res-type" class="field-select" placeholder="e.g. Information technology" required />
+      <label class="field-label" for="res-qty">Quantity</label>
+      <input type="number" id="res-qty" class="field-select" min="1" value="2" required />
+      <div class="dialog-actions">
+        <button type="button" id="cancel-res-btn" class="btn-cancel">Cancel</button>
+        <button type="submit" class="btn-purple">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="resource.js"></script>
+</body>
+</html>

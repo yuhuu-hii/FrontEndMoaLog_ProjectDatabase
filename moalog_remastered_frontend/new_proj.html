@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Project Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="new_proj.css" />
+</head>
+<body>
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Coordinator Navigation">
+      <a href="pfp_coordinator.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z" fill="#FFFFFF" />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z" fill="#533B68" />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="application_review.html">Application Review</a></li>
+          <li><a href="all_projects.html" class="active">All Projects</a></li>
+          <li><a href="pfp_coordinator.html">Dashboard</a></li>
+        </ul>
+
+        <a href="pfp_coordinator.html" class="nav-avatar" id="nav-avatar-box" title="Coordinator Profile">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="details-container">
+    <form class="details-form" id="project-details-form">
+      <div class="details-header">
+        <div>
+          <h1 class="heading-title" id="heading-project-title">PROJECT TITLE</h1>
+          <div class="meta-line">
+            <span id="coord-name-display">Coordinator name</span>
+            <span class="status-dot" id="status-dot"></span>
+            <select id="select-status" class="status-select" aria-label="Project Status">
+              <option value="Active">Active</option>
+              <option value="Open">Open</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-delete" id="btn-delete-project">Delete Project</button>
+      </div>
+
+      <div class="title-field-card">
+        <label for="input-project-title" class="field-label">Project Title</label>
+        <input type="text" id="input-project-title" class="field-input" required />
+      </div>
+
+      <div class="details-grid">
+        <div class="left-col">
+          <div class="field-group">
+            <label for="input-description" class="field-label">Project Description</label>
+            <textarea id="input-description" class="field-textarea" rows="4"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="input-scope" class="field-label">Project Scope</label>
+            <textarea id="input-scope" class="field-textarea" rows="4"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="input-responsibilities" class="field-label">Key Responsibilities</label>
+            <textarea id="input-responsibilities" class="field-textarea" rows="4"></textarea>
+          </div>
+
+          <div class="field-group">
+            <div class="positions-head">
+              <span class="field-label">Positions In-Search</span>
+              <a href="resource.html" class="btn-resources" id="link-resources">Resources</a>
+            </div>
+            <ul class="positions-box" id="positions-list"></ul>
+          </div>
+        </div>
+
+        <aside class="right-col">
+          <h2 class="field-label">Skills Needed</h2>
+          <div class="skills-cloud" id="skills-cloud"></div>
+        </aside>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary-pill">Submit</button>
+        <a href="all_projects.html" class="btn-secondary-pill">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="new_proj.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — FreshGrad Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link ke fail CSS -->
+  <link rel="stylesheet" href="pfp_freshgrad.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="pfp_freshgrad.html" class="active">Profile</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="dashboard_freshgrad.html">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Grey Banner -->
+  <div class="profile-banner"></div>
+
+  <!-- Overlapping User Profile Card -->
+  <section class="profile-card-section" aria-label="User Summary">
+    <div class="profile-card">
+      <div class="profile-avatar-circle" id="profile-avatar-box" title="Profile Avatar">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="40" cy="27" r="13" fill="#ffffff" />
+          <path d="M14 70c0-13.5 11.6-22 26-22s26 8.5 26 22" fill="#ffffff" />
+        </svg>
+      </div>
+
+      <h1 class="profile-name" id="display-name">FreshGrad Name</h1>
+      <p class="profile-role">Fresh Graduate</p>
+      <hr class="profile-divider" />
+
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M2 6l10 7 10-7" />
+          </svg>
+          <span id="display-email">email@gmail.com</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"
+            />
+          </svg>
+          <span id="display-phone">(+60)12-345-6789</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          <span id="display-linkedin">https://linkedin.com/in/freshgrad</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <!-- About Me -->
+    <section class="about-section">
+      <h2 class="section-heading">About Me</h2>
+      <div class="about-box" id="display-about">[freshgrad's descriptions.]</div>
+    </section>
+
+    <!-- Skills & Technology -->
+    <section class="skills-section">
+      <h2 class="section-heading">Skills & Technology</h2>
+      <div class="skills-grid" id="display-skills">
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Resume View & Verified Projects -->
+    <div class="bottom-grid">
+      <!-- Left: Resume View -->
+      <section class="resume-column">
+       <h2 class="section-heading">Resume View</h2>
+       <a id="resume-link" class="resume-file-link" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="resume-file-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <polyline points="14 2 14 8 20 8" />
+        <line x1="8" y1="13" x2="16" y2="13" />
+        <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+        <span id="display-resume-name">Resume.pdf</span>
+       </a>
+       <a type="button" href="verified_portfolio.html" class="btn-verified-portfolio">
+       Get Verified Portfolio
+       </a>
+      </section>
+
+      <!-- Right: Verified Projects -->
+      <section class="projects-column">
+        <div class="projects-header">
+          <h2 class="section-heading">Verified Projects</h2>
+          <a href="projects.html" class="view-more-link">View More</a>
+        </div>
+        <div class="projects-list" id="verified-projects-list">
+          <article class="project-card">
+          <h3 class="project-title">PROJECT TEST DATABASE</h3>
+          <p class="project-coordinator">dhia</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="pfp_freshgrad.js"></script>
+</body>
+</html>

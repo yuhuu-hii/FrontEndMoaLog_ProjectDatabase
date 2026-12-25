@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Active Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="proj.css" />
+</head>
+<body>
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Coordinator Navigation">
+      <a href="pfp_coordinator.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z" fill="#FFFFFF" />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="application_review.html">Application Review</a></li>
+          <li><a href="all_projects.html" class="active">All Projects</a></li>
+          <li><a href="pfp_coordinator.html">Dashboard</a></li>
+        </ul>
+
+        <a href="pfp_coordinator.html" class="nav-avatar" id="nav-avatar-box" title="Coordinator Profile">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="ap-container">
+    <a href="all_projects.html" class="back-pill">← Back to Projects</a>
+
+    <!-- Project Header -->
+    <header class="project-header">
+      <div>
+        <h1 class="project-title" id="project-title">PROJECT TEST DATABASE</h1>
+        <p class="coordinator-meta">Coordinator: <span id="coordinator-name">dhia</span></p>
+      </div>
+      <span class="status-pill is-active" id="project-status-badge">Active</span>
+    </header>
+
+    <!-- Project Team Members -->
+    <section class="section-block" aria-label="Project Team Members">
+      <h2 class="section-label">PROJECT TEAM MEMBERS</h2>
+      <div class="team-panel" id="team-members-list"></div>
+    </section>
+
+    <!-- Milestone Timeline & Progress -->
+    <section class="section-block" aria-label="Milestone Timeline and Progress">
+      <div class="section-head-row">
+        <div class="section-head-left">
+          <h2 class="section-label">MILESTONE TIMELINE & PROGRESS</h2>
+          <div class="summary-chips" id="milestone-summary"></div>
+        </div>
+        <button type="button" class="btn-purple-sm" id="btn-add-milestone">+ Add Milestone</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Milestone Name</th>
+              <th>Target Due Date</th>
+              <th>Completion Date</th>
+              <th>Status</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="milestones-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Task & Dependencies (View & Filter Only - No Add Task Button) -->
+    <section class="section-block" aria-label="Task and Dependencies">
+      <h2 class="section-label">TASK & DEPENDENCIES</h2>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="task-search"
+          class="filter-input"
+          placeholder="Search task, assignee, ID..."
+          aria-label="Search tasks"
+        />
+        <select id="filter-milestone" class="filter-select" aria-label="Filter by milestone">
+          <option value="all">All Milestones</option>
+        </select>
+        <select id="filter-task-status" class="filter-select" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="Completed">Completed</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Dependencies ID</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deliverables & Submissions (Coordinator Approve / Decline Only - No Submit Button) -->
+    <section class="section-block" aria-label="Deliverables and Submissions">
+      <h2 class="section-label">DELIVERABLES & SUBMISSIONS</h2>
+
+      <div class="filter-row">
+        <input
+          type="search"
+          id="deliverable-search"
+          class="filter-input"
+          placeholder="Search deliverable or file..."
+          aria-label="Search deliverables"
+        />
+        <select id="filter-del-milestone" class="filter-select" aria-label="Filter deliverables by milestone">
+          <option value="all">All Milestones</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Deliverable Name</th>
+              <th>Milestone</th>
+              <th>Submitted By</th>
+              <th>Submission File</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="deliverables-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Risk Register -->
+    <section class="section-block" aria-label="Risk Register">
+      <div class="section-head-row">
+        <h2 class="section-label">RISK REGISTER</h2>
+        <button type="button" class="btn-circle-plus" id="btn-open-risk-modal" title="Add New Risk" aria-label="Add New Risk">+</button>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Risk ID</th>
+              <th>Risk Description</th>
+              <th>Severity</th>
+              <th>Detection Date</th>
+              <th>Mitigation Plan</th>
+              <th>Status</th>
+              <th>Last Update</th>
+            </tr>
+          </thead>
+          <tbody id="risks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Milestone Modal -->
+  <dialog id="milestone-dialog" class="ap-dialog">
+    <form method="dialog" id="milestone-form" class="dialog-form">
+      <h2 class="dialog-title">Add Milestone</h2>
+      <label class="field-label" for="ms-code">Code (e.g. M4)</label>
+      <input type="text" id="ms-code" class="field-input" placeholder="M4" required />
+      <label class="field-label" for="ms-title">Milestone Name</label>
+      <input type="text" id="ms-title" class="field-input" placeholder="Deployment & QA" required />
+      <label class="field-label" for="ms-due">Target Due Date</label>
+      <input type="text" id="ms-due" class="field-input" placeholder="Jan 15" required />
+      <div class="dialog-actions">
+        <button type="button" id="cancel-ms-btn" class="btn-cancel">Cancel</button>
+        <button type="submit" class="btn-purple-sm">Save Milestone</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Add Risk Modal -->
+  <dialog id="risk-dialog" class="ap-dialog">
+    <form method="dialog" id="risk-form" class="dialog-form">
+      <h2 class="dialog-title">Add New Risk</h2>
+      <label class="field-label" for="risk-desc">Risk Description</label>
+      <textarea id="risk-desc" class="field-textarea" rows="3" required></textarea>
+      <label class="field-label" for="risk-severity">Severity</label>
+      <select id="risk-severity" class="field-input">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <label class="field-label" for="risk-date">Detection Date</label>
+      <input type="date" id="risk-date" class="field-input" required />
+      <label class="field-label" for="risk-mitigation">Mitigation Plan</label>
+      <input type="text" id="risk-mitigation" class="field-input" required />
+      <div class="dialog-actions">
+        <button type="button" id="cancel-risk-btn" class="btn-cancel">Cancel</button>
+        <button type="submit" class="btn-purple-sm">Save Risk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="proj.js"></script>
+</body>
+</html>

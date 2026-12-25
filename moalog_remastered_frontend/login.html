@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Lora:wght@400;500;600&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link ke fail CSS -->
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="split-container">
+    <!-- Left Branding Section -->
+    <section class="brand-panel">
+      <div class="brand-content">
+        <div class="logo-wrapper">
+          <!-- Custom Star-Figure Logo SVG -->
+          <svg
+            class="logo-icon"
+            viewBox="0 0 100 100"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <!-- Sparkles -->
+            <path
+              d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z"
+              fill="#FFFFFF"
+            />
+            <!-- Star & Reaching Figure -->
+            <path
+              d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+              fill="#FFFFFF"
+            />
+            <!-- Cutout Silhouette Inside Star -->
+            <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+            <path
+              d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+              fill="#533B68"
+            />
+          </svg>
+          <span class="logo-text">MOALOG</span>
+        </div>
+
+        <h1 class="brand-headline">MoaLog.</h1>
+        <p class="brand-subheadline">(platform)</p>
+        <p class="brand-description">
+          Where teams gather progress, track dependencies, and turn finished
+          work into verified proof
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Login Form Section -->
+    <section class="auth-panel">
+      <div class="auth-header">
+        <a class="tab-btn active" href="login.html">LOGIN</a>
+        <a class="tab-btn inactive" href="signin.html">SIGN IN</a>
+      </div>
+
+      <form class="auth-form" action="#" method="post">
+        <!-- Email or Username -->
+        <div class="input-group">
+            <label for="email-username" class="input-label">Email or username</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="email-username"
+                class="input-field"
+                aria-label="Email or username"
+                required
+              />
+              <svg
+                class="input-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="1" />
+                <path d="M2 5L12 13L22 5" />
+              </svg>
+            </div>
+        </div>
+        <!-- Password -->
+        <div class="input-group">
+            <label for="login-pass" class="input-label">Password</label>
+            <div class="input-wrapper">
+          <input
+            type="password"
+            class="input-field"
+            aria-label="Password"
+            required
+          />
+          <svg
+            class="input-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <rect x="5" y="11" width="14" height="10" rx="1" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            <circle cx="12" cy="16" r="1" fill="currentColor" />
+          </svg>
+        </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-options">
+          <label class="remember-label">
+            <input type="checkbox" name="remember" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit">Login</button>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>or login with</span>
+        </div>
+
+        <!-- Social Login Icons -->
+        <div class="social-login">
+          <!-- Google -->
+          <button
+            type="button"
+            class="social-btn"
+            aria-label="Login with Google"
+          >
+            <svg viewBox="0 0 48 48">
+              <path
+                fill="#EA4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+              />
+              <path
+                fill="#4285F4"
+                d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+              />
+              <path
+                fill="#34A853"
+                d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+              />
+            </svg>
+          </button>
+
+          <!-- Facebook -->
+          <button
+            type="button"
+            class="social-btn"
+            aria-label="Login with Facebook"
+          >
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="22" fill="#1877F2" />
+              <path
+                fill="#FFFFFF"
+                d="M29.7 25.5l.8-5.2h-5v-3.4c0-1.4.7-2.8 3-2.8h2.3V9.7s-2.1-.4-4.1-.4c-4.2 0-6.9 2.5-6.9 7.1v4h-4.6v5.2h4.6V38h5.7V25.5h4.2z"
+              />
+            </svg>
+          </button>
+
+          <!-- LinkedIn -->
+          <button
+            type="button"
+            class="social-btn"
+            aria-label="Login with LinkedIn"
+          >
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="4" width="40" height="40" rx="5" fill="#0A66C2" />
+              <path
+                fill="#FFFFFF"
+                d="M16.2 19.8h-4.7V35h4.7V19.8zm-2.3-7.5c-1.5 0-2.7 1.2-2.7 2.7s1.2 2.7 2.7 2.7 2.7-1.2 2.7-2.7-1.2-2.7-2.7-2.7zM36 26.4c0-4.4-2.4-6.9-5.9-6.9-2.7 0-3.9 1.5-4.6 2.5v-2.2h-4.7V35h4.7v-7.6c0-2 .4-3.9 2.9-3.9 2.4 0 2.5 2.3 2.5 4V35H36v-8.6z"
+              />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Discover Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Link ke fail CSS -->
+  <link rel="stylesheet" href="discover.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="pfp_freshgrad.html">Profile</a></li>
+          <li><a href="discover.html" class="active">Discover</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="dashboard_freshgrad.html">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Discover Main Container -->
+  <main class="discover-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <!-- Health Tip / Promo Card -->
+      <div class="promo-card">
+        <svg class="promo-bg-swirl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g stroke="#7fbbe6" stroke-width="0.9">
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(-18 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(14 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(46 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(78 110 110)" />
+            <ellipse cx="110" cy="110" rx="88" ry="34" transform="rotate(110 110 110)" />
+          </g>
+        </svg>
+        <p class="promo-text">
+          Find trusted projects suits your skills!
+        </p>
+        <button type="button" class="btn-learn-more">Learn More</button>
+      </div>
+
+      <!-- Filters Panel -->
+      <div class="filters-card" id="filters-panel">
+        <div class="filters-header">
+          <span class="filters-title">FILTERS</span>
+          <button type="button" class="clear-all-btn" id="clear-filters">Clear all</button>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group-title">Project Status</h2>
+          <ul class="filter-options">
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="open" />
+                <span>Open</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="in-progress" />
+                <span>In Progress</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="status" value="filled" />
+                <span>Filled</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div class="filter-group">
+          <h2 class="filter-group-title">Skills required</h2>
+          <ul class="filter-options">
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="ux-ui" />
+                <span>UX/UI Design</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="frontend" />
+                <span>Frontend Dev</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="backend" />
+                <span>Backend Dev</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="pm" />
+                <span>Project Management</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="marketing" />
+                <span>Marketing</span>
+              </label>
+            </li>
+            <li class="filter-option">
+              <label>
+                <input type="checkbox" name="skills" value="data" />
+                <span>Data Analysis</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <button type="button" class="btn-apply-filters">APPLY FILTERS</button>
+      </div>
+    </aside>
+
+    <!-- Right Projects Feed -->
+    <section class="content-area">
+      <div class="heading-with-badge">
+        <h1 class="section-heading">Available Projects</h1>
+        <span class="count-badge" id="projects-count">0</span>
+      </div>
+      <!-- Senarai menegak (bukan grid) -->
+      <div class="projects-list" id="discover-projects-list"></div>
+    </section>
+  </main>
+
+  <!-- Link ke fail JS -->
+  <script src="discover.js"></script>
+</body>
+</html>

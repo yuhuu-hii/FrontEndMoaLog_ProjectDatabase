@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoaLog — Project Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="project_workspace.css" />
+</head>
+<body>
+  <!-- Top Navigation (seragam dengan halaman MoaLog) -->
+  <div class="top-nav-wrapper">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="pfp_freshgrad.html" class="nav-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M78 14L80 20L86 22L80 24L78 30L76 24L70 22L76 20L78 14Z" fill="#FFFFFF" />
+          <path d="M67 8L68.2 11.8L72 13L68.2 14.2L67 18L65.8 14.2L62 13L65.8 11.8L67 8Z" fill="#FFFFFF" />
+          <path
+            d="M47 22L54.5 42L76 43.5L59 56.5L64.5 78L47 65L29.5 78L35 56.5L18 43.5L39.5 42L47 22Z"
+            fill="#FFFFFF"
+          />
+          <circle cx="48" cy="36" r="4.8" fill="#533B68" />
+          <path
+            d="M32 43C38 45.5 44 46 49 44.5C54 43 59 38 63 32C60 39.5 55 46.5 49 50.5L52 63L46.5 53L39 62L43.5 49.5C39 48 35 45.5 32 43Z"
+            fill="#533B68"
+          />
+        </svg>
+        <span>MOALOG</span>
+      </a>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="pfp_freshgrad.html">Profile</a></li>
+          <li><a href="discover.html">Discover</a></li>
+          <li><a href="projects.html" class="active">Projects</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+        </ul>
+
+        <div class="nav-avatar" id="nav-avatar-box" title="User Menu">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="14" r="6.5" fill="#9f8c9e" />
+            <path d="M7 35c0-6.8 5.8-11 13-11s13 4.2 13 11" fill="#9f8c9e" />
+          </svg>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace-container">
+    <div class="topbar-actions">
+      <a href="projects.html" class="btn-back">← Back to Projects</a>
+    </div>
+
+    <!-- Project Header -->
+    <header class="project-header">
+      <div>
+        <h1 class="project-title" id="ws-project-title">PROJECT TEST DATABASE</h1>
+        <p class="project-coordinator">Coordinator: <span id="ws-coordinator">dhia</span></p>
+      </div>
+      <span class="badge-active" id="ws-status-badge">Active</span>
+    </header>
+
+    <hr class="divider" />
+
+    <!-- Project Team Members (View Only) -->
+    <section class="ws-section" aria-label="Project Team Members">
+      <h2 class="section-heading">PROJECT TEAM MEMBERS</h2>
+      <div class="team-strip" id="team-members-list"></div>
+    </section>
+
+    <!-- Milestone Timeline & Progress (View Only) -->
+    <section class="ws-section" aria-label="Milestone Timeline and Progress">
+      <div class="section-header-row">
+        <h2 class="section-heading">MILESTONE TIMELINE & PROGRESS</h2>
+        <div class="milestone-summary-pills">
+          <span class="summary-chip">Total <strong id="ms-total">0</strong></span>
+          <span class="summary-chip">Completed <strong id="ms-completed">0</strong></span>
+          <span class="summary-chip">Behind <strong id="ms-behind">0</strong></span>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Milestone Name</th>
+              <th>Target Due Date</th>
+              <th>Completion Date</th>
+              <th>Status</th>
+              <th>Progress</th>
+            </tr>
+          </thead>
+          <tbody id="milestones-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Task & Dependencies (View Only + Search/Filter) -->
+    <section class="ws-section" aria-label="Task and Dependencies">
+      <h2 class="section-heading">TASK & DEPENDENCIES</h2>
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="task-search-input"
+            class="search-input"
+            placeholder="Search task, assignee, ID..."
+            aria-label="Search tasks"
+          />
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+        </div>
+
+        <select id="task-milestone-filter" class="filter-select" aria-label="Filter tasks by milestone">
+          <option value="all">All Milestones</option>
+        </select>
+
+        <select id="task-status-filter" class="filter-select" aria-label="Filter tasks by status">
+          <option value="all">All Status</option>
+          <option value="done">Completed</option>
+          <option value="in-progress">In Progress</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Assigned To</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Dependencies ID</th>
+            </tr>
+          </thead>
+          <tbody id="tasks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Deliverables & Submissions (Upload, Submit, Delete, View Status) -->
+    <section class="ws-section" aria-label="Deliverables and Submissions">
+      <div class="section-header-row">
+        <h2 class="section-heading">DELIVERABLES & SUBMISSIONS</h2>
+        <button type="button" class="btn-primary-pill" id="btn-open-upload">+ Submit Deliverable</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="deliverable-search-input"
+            class="search-input"
+            placeholder="Search deliverable or file..."
+            aria-label="Search deliverables"
+          />
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+        </div>
+
+        <select id="deliverable-milestone-filter" class="filter-select" aria-label="Select milestone for deliverables">
+          <option value="all">All Milestones</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Deliverable Name</th>
+              <th>Milestone</th>
+              <th>Submitted By</th>
+              <th>Submission File</th>
+              <th>Status</th>
+              <th class="col-action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="deliverables-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Risk Register (View Only) -->
+    <section class="ws-section" aria-label="Risk Register">
+      <h2 class="section-heading">RISK REGISTER</h2>
+      <div class="table-card">
+        <table class="ws-table">
+          <thead>
+            <tr>
+              <th>Risk ID</th>
+              <th>Risk Description</th>
+              <th>Severity</th>
+              <th>Detection Date</th>
+              <th>Mitigation Plan</th>
+              <th>Status</th>
+              <th>Last Update</th>
+            </tr>
+          </thead>
+          <tbody id="risks-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Upload & Submit Deliverable -->
+  <dialog class="ws-dialog" id="upload-dialog">
+    <form method="dialog" class="ws-dialog-form" id="deliverable-form">
+      <h2 class="dialog-title">Submit Deliverable</h2>
+
+      <label class="field-label" for="deliv-name">Deliverable Name</label>
+      <input
+        type="text"
+        id="deliv-name"
+        class="field-input"
+        placeholder="e.g. API Endpoints v2"
+        required
+      />
+
+      <label class="field-label" for="deliv-milestone">Milestone</label>
+      <select id="deliv-milestone" class="field-input" required></select>
+
+      <label class="field-label" for="deliv-file">Upload File (PDF, ZIP, SQL, PNG, DOCX)</label>
+      <input
+        type="file"
+        id="deliv-file"
+        class="field-input"
+        accept=".pdf,.zip,.sql,.png,.jpg,.jpeg,.doc,.docx"
+      />
+      <p class="field-hint">Atau masukkan nama fail/pautan (pilihan):</p>
+      <input
+        type="text"
+        id="deliv-link"
+        class="field-input"
+        placeholder="e.g. api_endpoints_v2.zip atau https://github.com/..."
+      />
+
+      <p class="form-error" id="deliv-error"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn-cancel" id="btn-cancel-upload">Cancel</button>
+        <button type="submit" class="btn-save">Submit</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="project_workspace.js"></script>
+</body>
+</html>
